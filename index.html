@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>工作交接确认</title>
+  <style>
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+    h2 { color: #1a73e8; margin-bottom: 20px; }
+    p { font-size: 16px; color: #555; line-height: 1.6; }
+    .btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .confirmed {
+      color: #00aa00;
+      font-weight: bold;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>离职工作交接确认</h2>
+    <p>李成才（AI平台工程师）已于 2026 年 4 月完成全部项目交接材料移交。</p>
+    <button class="btn" onclick="confirmAction()">我已确认接收全部交接事项</button>
+    <div id="confirmedMsg" class="confirmed">✅ 确认成功！感谢配合。</div>
+  </div>
+
+  <script>
+    function confirmAction() {
+      document.getElementById('confirmedMsg').style.display = 'block';
+      // 可选：记录到本地存储（仅限浏览器）
+      localStorage.setItem('handover_confirmed', new Date().toISOString());
+    }
+  </script>
+</body>
+</html>
